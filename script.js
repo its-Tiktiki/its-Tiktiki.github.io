@@ -97,3 +97,12 @@ if (!reduceMotion) {
       .then(function () { button.disabled = false; });
   });
 })();
+
+// Time-aware greeting for the welcome intro
+(function () {
+  var el = document.getElementById('intro-sub');
+  if (!el) return;
+  var h = new Date().getHours();
+  var hello = h < 5 ? 'Up late?' : h < 12 ? 'Good morning.' : h < 18 ? 'Good afternoon.' : 'Good evening.';
+  el.textContent = hello + ' Welcome to my portfolio.';
+})();
