@@ -5,7 +5,7 @@ document.querySelectorAll('[data-split]').forEach(function (word) {
   Array.from(text).forEach(function (char, i) {
     var span = document.createElement('span');
     span.className = 'ch';
-    span.textContent = char;
+    span.textContent = char === ' ' ? '\u00a0' : char;
     span.setAttribute('aria-hidden', 'true');
     span.style.setProperty('--i', i);
     word.appendChild(span);
@@ -98,11 +98,25 @@ if (!reduceMotion) {
   });
 })();
 
-// Time-aware greeting for the welcome intro
+// Welcome intro: scrambled code symbols resolve into the name
 (function () {
-  var el = document.getElementById('intro-sub');
-  if (!el) return;
-  var h = new Date().getHours();
-  var hello = h < 5 ? 'Up late?' : h < 12 ? 'Good morning.' : h < 18 ? 'Good afternoon.' : 'Good evening.';
-  el.textContent = hello + ' Welcome to my portfolio.';
+  var el = document.getElementById('intro-decode');
+  if (!el || !document.documentElement.classList.contains('intro')) return;
+  var text = 'Aronno Rahman Arpa';
+  var glyphs = '{}<>/;=+*#%&[]';
+  var start = performance.now();
+  function frame(now) {
+    var fixed = Math.floor(((now - start) / 1800) * text.length * 1.15);
+    var out = '';
+    for (var i = 0; i < text.length; i++) {
+      out += (i < fixed || text[i] === ' ') ? text[i] : glyphs[Math.floor(Math.random() * glyphs.length)];
+    }
+    el.textContent = out;
+    if (fixed < text.length) {
+      setTimeout(function () { requestAnimationFrame(frame); }, 45);
+    } else {
+      setTimeout(function () { el.classList.add('fin'); }, 350);
+    }
+  }
+  requestAnimationFrame(frame);
 })();

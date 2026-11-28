@@ -15,7 +15,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!force && (seen || reduce)) return;
   root.classList.add('intro');
-  root.style.setProperty('--intro', '2700ms');
+  root.style.setProperty('--intro', '3000ms');
   try { sessionStorage.setItem('intro', '1'); } catch (e) {}
-  setTimeout(function () { root.classList.remove('intro'); }, 3700);
+  setTimeout(function () { root.classList.remove('intro'); }, 4100);
 })();

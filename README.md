@@ -1,4 +1,4 @@
-# Aronno Rahman | Portfolio
+# Aronno Rahman Arpa | Portfolio
 
 Personal portfolio built with plain HTML, CSS and JavaScript.
 
