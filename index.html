@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aronno Rahman | Web developer</title>
+<meta name="description" content="Portfolio of Aronno Rahman (Tiktiki), a student who builds Flask web apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:opsz,wght@9..144,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="#top" class="logo">Tiktiki</a>
+  <nav aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#notes">Notes</a>
+    <a href="#contact">Contact</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch color theme">Dark</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1 class="name" aria-label="Aronno Rahman">
+      <span data-split>Aronno</span>
+      <span data-split>Rahman</span>
+    </h1>
+    <p class="lede">I build web apps with Flask, and I'm digging into C++ and data science.</p>
+    <div class="actions">
+      <a class="cta" href="#work">See my work</a>
+      <a class="cta ghost" href="resume.pdf" download>Download resume</a>
+    </div>
+  </section>
+
+  <section class="wrap about" id="about">
+    <h2>About</h2>
+    <div class="about-grid">
+      <p>I'm a student who learns by building. Most of my projects start as a small itch, like tracking the books I read or managing a school's staff, and grow into full Flask apps with a database, forms and a clean interface.</p>
+      <ul class="bars" aria-label="Skill levels">
+        <li><span>Python</span><span class="track"><i style="--lvl:.9"></i></span></li>
+        <li><span>Flask</span><span class="track"><i style="--lvl:.85"></i></span></li>
+        <li><span>HTML and CSS</span><span class="track"><i style="--lvl:.85"></i></span></li>
+        <li><span>SQLite</span><span class="track"><i style="--lvl:.75"></i></span></li>
+        <li><span>C++</span><span class="track"><i style="--lvl:.7"></i></span></li>
+        <li><span>Selenium</span><span class="track"><i style="--lvl:.65"></i></span></li>
+        <li><span>Java</span><span class="track"><i style="--lvl:.6"></i></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="work">
+    <h2>Work</h2>
+    <ul class="work">
+      <li>
+        <div class="info">
+          <h3>School Admin System</h3>
+          <p>A Flask app where principals and teachers manage school records from separate dashboards.</p>
+          <p class="stack">Flask, SQLite, WTForms, Bootstrap</p>
+          <a href="https://github.com/its-Tiktiki">View on GitHub</a>
+        </div>
+        <figure class="shot"><span>Add images/school-admin.png</span><img src="images/school-admin.png" alt="School Admin System dashboard" loading="lazy" onerror="this.remove()"></figure>
+      </li>
+      <li>
+        <div class="info">
+          <h3>Reading Tracker</h3>
+          <p>A personal app for logging books, progress and finished reads.</p>
+          <p class="stack">Flask, SQLite, Jinja2</p>
+          <a href="https://github.com/its-Tiktiki">View on GitHub</a>
+        </div>
+        <figure class="shot"><span>Add images/reading-tracker.png</span><img src="images/reading-tracker.png" alt="Reading Tracker home page" loading="lazy" onerror="this.remove()"></figure>
+      </li>
+      <li>
+        <div class="info">
+          <h3>Your next project</h3>
+          <p>Replace this row with your best C++ or data science project.</p>
+          <p class="stack">C++, Python</p>
+          <a href="https://github.com/its-Tiktiki">View on GitHub</a>
+        </div>
+        <figure class="shot"><span>Add images/project-3.png</span><img src="images/project-3.png" alt="Screenshot of your next project" loading="lazy" onerror="this.remove()"></figure>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="achievements">
+    <h2>Certificates and achievements</h2>
+    <ul class="rows">
+      <li><time>2026</time><div><h3>Your certificate title</h3><p>Issuer or platform</p></div></li>
+      <li><time>2026</time><div><h3>Your achievement or award</h3><p>What you did and why it mattered</p></div></li>
+      <li><time>2025</time><div><h3>Another certificate</h3><p>Issuer or platform</p></div></li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="notes">
+    <h2>Notes</h2>
+    <ul class="rows">
+      <li><time>Nov 2026</time><a href="#"><h3>Structuring a Flask app with blueprints</h3><p>How I keep a growing project tidy.</p></a></li>
+      <li><time>Oct 2026</time><a href="#"><h3>C++ DSA notes: arrays and two pointers</h3><p>Patterns I keep coming back to.</p></a></li>
+      <li><time>Sep 2026</time><a href="#"><h3>Getting started with data science in Python</h3><p>What I learned in the first month.</p></a></li>
+    </ul>
+  </section>
+
+  <section class="wrap contact" id="contact">
+    <h2>Contact</h2>
+    <p>Open to internships, freelance projects and good ideas.</p>
+    <a class="mail" href="mailto:itzpomodoro79@gmail.com">you@example.com</a>
+    <p class="social">
+      <a href="https://github.com/its-Tiktiki">GitHub</a>
+      <a href="https://linkedin.com/in/aronno-rahman-699117419">LinkedIn</a>
+    </p>
+    <form class="form" action="https://formsubmit.co/ajax/itzpomodoro79@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New message from your portfolio">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Name<input type="text" name="name" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Message<textarea name="message" required></textarea></label>
+      <button class="cta" type="submit">Send message</button>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">Built by Aronno Rahman</footer>
+<script src="script.js"></script>
+</body>
+</html>
