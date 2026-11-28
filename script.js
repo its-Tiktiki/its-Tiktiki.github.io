@@ -90,7 +90,9 @@ if (!reduceMotion) {
         }
       })
       .catch(function () {
-        status.textContent = 'Couldn’t send. Check your connection and try again.';
+        status.textContent = 'Sending the standard way…';
+        form.action = form.action.replace('/ajax/', '/');
+        form.submit();
       })
       .then(function () { button.disabled = false; });
   });
