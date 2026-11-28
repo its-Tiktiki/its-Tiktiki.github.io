@@ -86,7 +86,7 @@ if (!reduceMotion) {
           form.reset();
           status.textContent = 'Message sent. Thanks for reaching out.';
         } else {
-          status.textContent = 'Something went wrong. Email me directly instead.';
+          status.textContent = (data && data.message) ? data.message : 'Something went wrong. Email me directly instead.';
         }
       })
       .catch(function () {
