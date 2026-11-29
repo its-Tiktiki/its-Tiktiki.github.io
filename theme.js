@@ -5,7 +5,7 @@
   document.documentElement.setAttribute('data-theme', theme);
 })();
 
-// Welcome intro: plays once per browser session.
+// Welcome overlay: plays once per browser session.
 // Add ?intro to the address to force it (ignores the session flag and reduced motion).
 (function () {
   var root = document.documentElement;
@@ -15,7 +15,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!force && (seen || reduce)) return;
   root.classList.add('intro');
-  root.style.setProperty('--intro', '3000ms');
+  root.style.setProperty('--intro', '4000ms');
   try { sessionStorage.setItem('intro', '1'); } catch (e) {}
-  setTimeout(function () { root.classList.remove('intro'); }, 4100);
+  setTimeout(function () { root.classList.remove('intro'); }, 5100);
 })();

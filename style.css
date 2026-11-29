@@ -88,8 +88,8 @@ main, .foot { position: relative; z-index: 1; }
 .name > span:nth-child(2) .ch { animation-delay: calc(var(--i) * 70ms + 350ms + var(--intro, 0ms)); }
 
 @keyframes rise {
-  from { opacity: 0; translate: 0 32px; }
-  to { opacity: 1; translate: 0 0; }
+  from { opacity: 0; filter: blur(8px); }
+  to { opacity: 1; filter: blur(0); }
 }
 
 .lede { max-width: 32ch; margin: 2.2rem 0 2.2rem; font-size: clamp(1.1rem, 2.2vw, 1.4rem); color: var(--muted); }
@@ -282,38 +282,41 @@ button.cta { border: 0; font: inherit; font-weight: 500; cursor: pointer; }
 }
 .hp { display: none; }
 
-/* welcome intro: decode */
-.intro-screen { display: none; }
+/* hero: calmer name, everything fades in */
+.name { font-size: clamp(2.8rem, 8vw, 6.2rem); line-height: 1; }
+.lede { animation: fadein 1s ease calc(1s + var(--intro, 0ms)) both; }
+.actions { animation: fadein 1s ease calc(1.3s + var(--intro, 0ms)) both; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+/* welcome overlay: constellation, then a pure fade away */
+.welcome { display: none; cursor: pointer; }
 html.intro { overflow: hidden; }
-html.intro .intro-screen {
+html.intro .welcome {
   position: fixed;
   inset: 0;
   z-index: 100;
   display: grid;
   place-content: center;
   justify-items: center;
+  gap: 1.2rem;
   padding: 1.5rem;
-  text-align: center;
-  background: #1C1418;
+  background: #120A18;
   color: #F6F2F0;
-  border-radius: 0 0 50% 50% / 0 0 10vw 10vw;
-  animation: curtain 1s cubic-bezier(0.76, 0, 0.24, 1) 3s forwards;
+  animation: welcome-out 1s ease 4s forwards;
 }
-.intro-decode {
-  margin: 0;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-weight: 500;
-  font-size: clamp(1.1rem, 4.4vw, 1.7rem);
-  line-height: 1.25;
-  letter-spacing: 0.02em;
-  overflow-wrap: anywhere;
+.const { width: min(78vw, 520px); height: auto; overflow: visible; }
+.bgstar { fill: #F6F2F0; opacity: 0.35; }
+.c-star { fill: #F6F2F0; opacity: 0; transform-box: fill-box; transform-origin: center; animation: star 0.6s ease both; animation-delay: calc(var(--i) * 0.28s); }
+.c-line { fill: none; stroke: #D391B0; stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.6s ease both; animation-delay: calc(0.4s + var(--j) * 0.28s); }
+.welcome-name { margin: 0; font-family: var(--display); font-weight: 300; font-size: clamp(1.3rem, 3.6vw, 2rem); letter-spacing: -0.01em; animation: fadein 1s ease 2.5s both; }
+@keyframes star { from { opacity: 0; scale: 0.2; } to { opacity: 1; scale: 1; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes welcome-out { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lede, .actions { animation: none; }
 }
-.intro-decode.fin {
-  font-family: var(--display);
-  font-weight: 300;
-  font-size: clamp(2rem, 8vw, 3.6rem);
-  letter-spacing: -0.02em;
-  animation: settle 0.6s ease both;
-}
-@keyframes settle { from { opacity: 0.4; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }
-@keyframes curtain { to { transform: translateY(-105%); visibility: hidden; } }
+
+/* skills column */
+.learning { margin: 1.8rem 0 0; color: var(--muted); }
+.learning strong { color: var(--text); font-weight: 500; }

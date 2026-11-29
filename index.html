@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aronno Rahman Arpa | Web developer</title>
-<meta name="description" content="Portfolio of Aronno Rahman Arpa (Tiktiki), a student who builds Flask web apps.">
+<meta name="description" content="Portfolio of Aronno Rahman Arpa (Tiktiki), a student who builds web apps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
@@ -12,8 +12,56 @@
 <script src="theme.js"></script>
 </head>
 <body>
-<div class="intro-screen" aria-hidden="true">
-  <p class="intro-decode" id="intro-decode">Aronno Rahman Arpa</p>
+<div class="welcome" id="welcome" aria-hidden="true">
+  <svg class="const" viewBox="-10 -8 190 50" aria-hidden="true">
+    <circle class="bgstar" cx="-6" cy="-2" r="0.6"/>
+    <circle class="bgstar" cx="40" cy="-5" r="0.5"/>
+    <circle class="bgstar" cx="96" cy="40" r="0.6"/>
+    <circle class="bgstar" cx="150" cy="-4" r="0.5"/>
+    <circle class="bgstar" cx="176" cy="36" r="0.6"/>
+    <circle class="bgstar" cx="70" cy="38" r="0.5"/>
+    <circle class="bgstar" cx="120" cy="12" r="0.5"/>
+    <circle class="bgstar" cx="-4" cy="38" r="0.5"/>
+    <polyline class="c-line" pathLength="1" style="--j:0" points="0,0 16,0"/>
+    <polyline class="c-line" pathLength="1" style="--j:0" points="8,0 8,30"/>
+    <polyline class="c-line" pathLength="1" style="--j:1" points="34,12 34,30"/>
+    <polyline class="c-line" pathLength="1" style="--j:2" points="52,0 52,30"/>
+    <polyline class="c-line" pathLength="1" style="--j:2" points="66,10 53,21 66,30"/>
+    <polyline class="c-line" pathLength="1" style="--j:3" points="78,0 94,0"/>
+    <polyline class="c-line" pathLength="1" style="--j:3" points="86,0 86,30"/>
+    <polyline class="c-line" pathLength="1" style="--j:4" points="112,12 112,30"/>
+    <polyline class="c-line" pathLength="1" style="--j:5" points="130,0 130,30"/>
+    <polyline class="c-line" pathLength="1" style="--j:5" points="144,10 131,21 144,30"/>
+    <polyline class="c-line" pathLength="1" style="--j:6" points="164,12 164,30"/>
+    <circle class="c-star" style="--i:0" cx="0" cy="0" r="1.3"/>
+    <circle class="c-star" style="--i:0" cx="8" cy="0" r="1.3"/>
+    <circle class="c-star" style="--i:0" cx="16" cy="0" r="1.3"/>
+    <circle class="c-star" style="--i:0" cx="8" cy="30" r="1.3"/>
+    <circle class="c-star" style="--i:1" cx="34" cy="3" r="1.7"/>
+    <circle class="c-star" style="--i:1" cx="34" cy="12" r="1.3"/>
+    <circle class="c-star" style="--i:1" cx="34" cy="30" r="1.3"/>
+    <circle class="c-star" style="--i:2" cx="52" cy="0" r="1.3"/>
+    <circle class="c-star" style="--i:2" cx="52" cy="30" r="1.3"/>
+    <circle class="c-star" style="--i:2" cx="66" cy="10" r="1.3"/>
+    <circle class="c-star" style="--i:2" cx="53" cy="21" r="1.3"/>
+    <circle class="c-star" style="--i:2" cx="66" cy="30" r="1.3"/>
+    <circle class="c-star" style="--i:3" cx="78" cy="0" r="1.3"/>
+    <circle class="c-star" style="--i:3" cx="86" cy="0" r="1.3"/>
+    <circle class="c-star" style="--i:3" cx="94" cy="0" r="1.3"/>
+    <circle class="c-star" style="--i:3" cx="86" cy="30" r="1.3"/>
+    <circle class="c-star" style="--i:4" cx="112" cy="3" r="1.7"/>
+    <circle class="c-star" style="--i:4" cx="112" cy="12" r="1.3"/>
+    <circle class="c-star" style="--i:4" cx="112" cy="30" r="1.3"/>
+    <circle class="c-star" style="--i:5" cx="130" cy="0" r="1.3"/>
+    <circle class="c-star" style="--i:5" cx="130" cy="30" r="1.3"/>
+    <circle class="c-star" style="--i:5" cx="144" cy="10" r="1.3"/>
+    <circle class="c-star" style="--i:5" cx="131" cy="21" r="1.3"/>
+    <circle class="c-star" style="--i:5" cx="144" cy="30" r="1.3"/>
+    <circle class="c-star" style="--i:6" cx="164" cy="3" r="1.7"/>
+    <circle class="c-star" style="--i:6" cx="164" cy="12" r="1.3"/>
+    <circle class="c-star" style="--i:6" cx="164" cy="30" r="1.3"/>
+  </svg>
+  <p class="welcome-name">Welcome to my portfolio</p>
 </div>
 <div class="glow" aria-hidden="true"></div>
 
@@ -31,10 +79,10 @@
 <main id="top">
   <section class="hero">
     <h1 class="name" aria-label="Aronno Rahman Arpa">
-      <span data-split>Aronno</span>
-      <span data-split>Rahman Arpa</span>
+      <span data-split>Aronno Rahman</span>
+      <span data-split>Arpa</span>
     </h1>
-    <p class="lede">I build web apps with Flask, and I'm digging into C++ and data science.</p>
+    <p class="lede">I build web apps, and right now I'm going deeper into C++, Java and JavaScript.</p>
     <div class="actions">
       <a class="cta" href="#work">See my work</a>
       <a class="cta ghost" href="resume.pdf" download>Download resume</a>
@@ -44,16 +92,19 @@
   <section class="wrap about" id="about">
     <h2>About</h2>
     <div class="about-grid">
-      <p>I'm a student who learns by building. Most of my projects start as a small itch, like tracking the books I read or managing a school's staff, and grow into full Flask apps with a database, forms and a clean interface.</p>
+      <p>I'm a student who learns by building. I started with C, moved through HTML, CSS and Python, and now I'm going deeper into C++, Java and JavaScript. Most of my projects start as a small itch, like tracking the books I read or managing a school's staff, and grow into full web apps with a database, forms and a clean interface.</p>
+      <div class="skills-col">
       <ul class="bars" aria-label="Skill levels">
-        <li><span>Python</span><span class="track"><i style="--lvl:.9"></i></span></li>
-        <li><span>Flask</span><span class="track"><i style="--lvl:.85"></i></span></li>
-        <li><span>HTML and CSS</span><span class="track"><i style="--lvl:.85"></i></span></li>
-        <li><span>SQLite</span><span class="track"><i style="--lvl:.75"></i></span></li>
-        <li><span>C++</span><span class="track"><i style="--lvl:.7"></i></span></li>
+        <li><span>Python</span><span class="track"><i style="--lvl:.85"></i></span></li>
+        <li><span>HTML and CSS</span><span class="track"><i style="--lvl:.8"></i></span></li>
+        <li><span>SQLite</span><span class="track"><i style="--lvl:.7"></i></span></li>
+        <li><span>Git and GitHub</span><span class="track"><i style="--lvl:.7"></i></span></li>
         <li><span>Selenium</span><span class="track"><i style="--lvl:.65"></i></span></li>
-        <li><span>Java</span><span class="track"><i style="--lvl:.6"></i></span></li>
+        <li><span>Pandas and Matplotlib</span><span class="track"><i style="--lvl:.6"></i></span></li>
+        <li><span>C</span><span class="track"><i style="--lvl:.6"></i></span></li>
       </ul>
+      <p class="learning"><strong>Learning now:</strong> C++ for competitive programming, Java, and JavaScript.</p>
+      </div>
     </div>
   </section>
 
@@ -63,8 +114,8 @@
       <li>
         <div class="info">
           <h3>School Admin System</h3>
-          <p>A Flask app where principals and teachers manage school records from separate dashboards.</p>
-          <p class="stack">Flask, SQLite, WTForms, Bootstrap</p>
+          <p>A web app where principals and teachers manage school records from separate dashboards.</p>
+          <p class="stack">Python, SQLite, Bootstrap</p>
           <a href="https://github.com/its-Tiktiki">View on GitHub</a>
         </div>
         <figure class="shot"><span>Add images/school-admin.png</span><img src="images/school-admin.png" alt="School Admin System dashboard" loading="lazy" onerror="this.remove()"></figure>
@@ -73,7 +124,7 @@
         <div class="info">
           <h3>Reading Tracker</h3>
           <p>A personal app for logging books, progress and finished reads.</p>
-          <p class="stack">Flask, SQLite, Jinja2</p>
+          <p class="stack">Python, SQLite, HTML and CSS</p>
           <a href="https://github.com/its-Tiktiki">View on GitHub</a>
         </div>
         <figure class="shot"><span>Add images/reading-tracker.png</span><img src="images/reading-tracker.png" alt="Reading Tracker home page" loading="lazy" onerror="this.remove()"></figure>
@@ -102,9 +153,9 @@
   <section class="wrap" id="notes">
     <h2>Notes</h2>
     <ul class="rows">
-      <li><time>Nov 2026</time><a href="#"><h3>Structuring a Flask app with blueprints</h3><p>How I keep a growing project tidy.</p></a></li>
-      <li><time>Oct 2026</time><a href="#"><h3>C++ DSA notes: arrays and two pointers</h3><p>Patterns I keep coming back to.</p></a></li>
-      <li><time>Sep 2026</time><a href="#"><h3>Getting started with data science in Python</h3><p>What I learned in the first month.</p></a></li>
+      <li><time>Nov 2026</time><a href="#"><h3>How I structure a growing web project</h3><p>How I keep a growing project tidy.</p></a></li>
+      <li><time>Oct 2026</time><a href="#"><h3>Competitive programming notes: arrays and two pointers</h3><p>Patterns I keep coming back to.</p></a></li>
+      <li><time>Sep 2026</time><a href="#"><h3>First steps with pandas and Matplotlib</h3><p>What I learned in the first month.</p></a></li>
     </ul>
   </section>
 
