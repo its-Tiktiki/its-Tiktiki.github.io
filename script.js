@@ -111,3 +111,26 @@ if (!reduceMotion) {
   if (overlay) overlay.addEventListener('click', skip);
   window.addEventListener('keydown', skip);
 })();
+
+// Sections fade in as you scroll to them
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('js')) return;
+  if (!('IntersectionObserver' in window)) { root.classList.remove('js'); return; }
+  var targets = document.querySelectorAll('.wrap > h2, .about-top > *, .facts div, .skills-col, .work li, .rows li, .contact > *');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      el.classList.add('in');
+      io.unobserve(el);
+      setTimeout(function () { el.classList.remove('reveal', 'in'); }, 1600);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  targets.forEach(function (el) {
+    var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.setProperty('--d', Math.min(i, 5) * 0.09 + 's');
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+})();

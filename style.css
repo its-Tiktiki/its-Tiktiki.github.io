@@ -339,3 +339,20 @@ html.intro .welcome {
   .portrait { max-width: 300px; }
   .facts div { grid-template-columns: 7rem 1fr; }
 }
+
+/* scroll reveal: gentle rise */
+.js .reveal {
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s), translate 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+}
+.js .reveal.in { opacity: 1; translate: 0 0; }
+
+/* wide screenshot (shows the whole image, no cropping) */
+.shot.wide { aspect-ratio: auto; display: block; padding-top: 22px; }
+.shot.wide img { position: static; display: block; width: 100%; height: auto; }
+.shot.wide span { display: none; }
+
+/* project links (more than one) */
+.work .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 1rem; }
+.work .links a { margin-top: 0; }

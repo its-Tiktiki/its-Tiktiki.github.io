@@ -19,3 +19,8 @@
   try { sessionStorage.setItem('intro', '1'); } catch (e) {}
   setTimeout(function () { root.classList.remove('intro'); }, 5100);
 })();
+
+// Scroll-reveal animations are on unless the visitor asks for reduced motion
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('js');
+}
