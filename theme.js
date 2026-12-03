@@ -1,7 +1,7 @@
 // Apply the saved color theme before the page paints
 (function () {
-  var theme = 'light';
-  try { theme = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  var theme = 'dark';
+  try { theme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
   document.documentElement.setAttribute('data-theme', theme);
 })();
 

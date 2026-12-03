@@ -1,15 +1,17 @@
+/* Burgundy and blush: dark by default, light as a toggle */
 :root {
-  --bg: #F6F2F0;
-  --text: #1C1418;
-  --muted: #6B5D66;
-  --line: rgba(28, 20, 24, 0.14);
-  --wine: #7B466A;
-  --mauve: #9F6496;
-  --rose: #D391B0;
-  --accent-text: #8A4E73;
-  --on-accent: #fff;
+  --bg: #12080C;
+  --text: #F7E9EA;
+  --muted: #B79A9E;
+  --line: rgba(247, 233, 234, 0.14);
+  --wine: #E8A9B1;
+  --mauve: #9C4A58;
+  --rose: #F3CFD2;
+  --accent-text: #E8A9B1;
+  --on-accent: #12080C;
   --display: "Fraunces", Georgia, "Times New Roman", serif;
   --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -35,7 +37,7 @@ a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
   width: 640px;
   height: 640px;
   margin: -320px 0 0 -320px;
-  background: radial-gradient(circle, rgba(211, 145, 176, 0.28), rgba(211, 145, 176, 0.08) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(140, 28, 58, 0.38), rgba(140, 28, 58, 0.1) 45%, transparent 70%);
   transform: translate(50vw, 40vh);
   pointer-events: none;
   z-index: 0;
@@ -166,18 +168,20 @@ h2 { margin: 0 0 2.6rem; font-family: var(--display); font-weight: 400; font-siz
 }
 
 /* dark theme */
-[data-theme="dark"] {
-  --bg: #131113;
-  --text: #EFE6EC;
-  --muted: #A99BAE;
-  --line: rgba(239, 230, 236, 0.16);
-  --wine: #D391B0;
-  --accent-text: #D391B0;
-  --on-accent: #131113;
-  color-scheme: dark;
+[data-theme="light"] {
+  --bg: #FBF3F2;
+  --text: #2A0E16;
+  --muted: #7A5E64;
+  --line: rgba(42, 14, 22, 0.14);
+  --wine: #8C1C3A;
+  --mauve: #C98B96;
+  --rose: #E8A9B1;
+  --accent-text: #8C1C3A;
+  --on-accent: #FFFFFF;
+  color-scheme: light;
 }
-[data-theme="dark"] .glow {
-  background: radial-gradient(circle, rgba(159, 100, 150, 0.22), rgba(93, 60, 100, 0.06) 45%, transparent 70%);
+[data-theme="light"] .glow {
+  background: radial-gradient(circle, rgba(232, 169, 177, 0.45), rgba(232, 169, 177, 0.12) 45%, transparent 70%);
 }
 
 /* nav toggle, hero actions */
@@ -186,7 +190,7 @@ h2 { margin: 0 0 2.6rem; font-family: var(--display); font-weight: 400; font-siz
   font-size: 0.9rem;
   color: var(--text);
   background: transparent;
-  border: 1px solid var(--line);
+  border: .7px solid var(--line);
   border-radius: 999px;
   padding: 0.3rem 0.9rem;
   cursor: pointer;
@@ -300,14 +304,14 @@ html.intro .welcome {
   justify-items: center;
   gap: 1.2rem;
   padding: 1.5rem;
-  background: #120A18;
-  color: #F6F2F0;
+  background: #12080C;
+  color: #F7E9EA;
   animation: welcome-out 1s ease 4s forwards;
 }
 .const { width: min(78vw, 520px); height: auto; overflow: visible; }
-.bgstar { fill: #F6F2F0; opacity: 0.35; }
-.c-star { fill: #F6F2F0; opacity: 0; transform-box: fill-box; transform-origin: center; animation: star 0.6s ease both; animation-delay: calc(var(--i) * 0.28s); }
-.c-line { fill: none; stroke: #D391B0; stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.6s ease both; animation-delay: calc(0.4s + var(--j) * 0.28s); }
+.bgstar { fill: #F7E9EA; opacity: 0.35; }
+.c-star { fill: #F7E9EA; opacity: 0; transform-box: fill-box; transform-origin: center; animation: star 0.6s ease both; animation-delay: calc(var(--i) * 0.28s); }
+.c-line { fill: none; stroke: #E8A9B1; stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.6s ease both; animation-delay: calc(0.4s + var(--j) * 0.28s); }
 .welcome-name { margin: 0; font-family: var(--display); font-weight: 300; font-size: clamp(1.3rem, 3.6vw, 2rem); letter-spacing: -0.01em; animation: fadein 1s ease 2.5s both; }
 @keyframes star { from { opacity: 0; scale: 0.2; } to { opacity: 1; scale: 1; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
@@ -356,3 +360,19 @@ html.intro .welcome {
 /* project links (more than one) */
 .work .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 1rem; }
 .work .links a { margin-top: 0; }
+
+/* page magic: soft breathing glows and drifting specks of light behind every section */
+body::before, body::after { content: ""; position: fixed; z-index: -1; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+body::before { width: 50vmax; height: 50vmax; left: -16vmax; bottom: -24vmax; background: rgba(140, 28, 58, 0.4); animation: breathe 14s ease-in-out infinite alternate; }
+body::after { width: 38vmax; height: 38vmax; right: -10vmax; top: -14vmax; background: color-mix(in srgb, var(--wine) 26%, transparent); animation: breathe 18s ease-in-out -6s infinite alternate; }
+[data-theme="light"] body::before { background: rgba(232, 169, 177, 0.5); }
+[data-theme="light"] body::after { background: rgba(140, 28, 58, 0.14); }
+@keyframes breathe { from { opacity: 0.55; scale: 0.94; } to { opacity: 1; scale: 1.08; } }
+.dust { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; animation: fadein 2s ease calc(0.6s + var(--intro, 0ms)) both; }
+.hero { position: relative; }
+.hero > .cue { position: absolute; left: 50%; bottom: 1.6rem; width: 1px; height: 54px; background: linear-gradient(var(--wine), transparent); animation: cue 2.8s ease-in-out infinite; }
+@keyframes cue { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.9; } }
+.name { text-shadow: 0 0 60px color-mix(in srgb, var(--wine) 24%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, .hero > .cue { animation: none; }
+}
